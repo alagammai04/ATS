@@ -8,7 +8,7 @@ use App\Models\Job;
 class JobController extends Controller
 {
     public function index(){
-        $jobs=Job::all();
+        $jobs=Job::where('status','active')->orderby('created_at','desc')->get()->paginate(1);
         return view('job.index',compact('jobs'));
     }
     public function create(){
